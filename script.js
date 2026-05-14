@@ -65,6 +65,11 @@ navToggle.addEventListener('click', () => {
     navLinks.classList.toggle('open');
 });
 
+const navClose = document.getElementById('nav-close');
+navClose.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+});
+
 navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
         navLinks.classList.remove('open');
