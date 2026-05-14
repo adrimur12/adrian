@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrian | Tech Portfolio</title>
+    <meta name="description" content="Adrian's tech portfolio — automation tools, web applications, and data dashboards.">
+    <meta property="og:title" content="Adrian | Tech Portfolio">
+    <meta property="og:description" content="I build tools that solve real problems. From manual processes to automated web apps and dashboards.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">A<span class="accent">.</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">How I Work</a></li>
+                <li><a href="#connect">Connect</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-title">Adrian</h1>
+            <h2 class="hero-subtitle">I Build Tools That Solve Real Problems</h2>
+            <p class="hero-tagline">From manual processes to automated web apps and dashboards</p>
+            <div class="hero-roles">
+                <span id="typed-role"></span><span class="cursor">|</span>
+            </div>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="#connect" class="btn btn-outline">Connect With Me</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    I turn manual, repetitive processes into automated solutions that save time and reduce errors. 
+                    My journey started with simple VBA macros and evolved into building full-stack web applications 
+                    and interactive analytics dashboards.
+                </p>
+                <div class="about-highlights">
+                    <div class="highlight-card">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Full-Stack Apps</h3>
+                        <p>Converted a manual PPE tracking system into a production web application</p>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Analytics Dashboards</h3>
+                        <p>Created workforce analytics dashboards for data-driven decisions</p>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Philosophy</h3>
+                        <p>"I identify inefficiencies and build practical tools to eliminate them"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+        <div class="container">
+            <h2 class="section-title">Tech Stack</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fab fa-python"></i> Python</span>
+                        <span class="badge"><i class="fas fa-database"></i> SQL</span>
+                        <span class="badge"><i class="fab fa-html5"></i> HTML/CSS</span>
+                        <span class="badge"><i class="fab fa-js"></i> JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Frameworks</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fas fa-pepper-hot"></i> Flask</span>
+                        <span class="badge"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fas fa-database"></i> SQLite</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Cloud & Deployment</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fab fa-aws"></i> AWS EC2</span>
+                        <span class="badge"><i class="fab fa-aws"></i> S3</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Analytics</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fas fa-chart-bar"></i> QuickSight</span>
+                        <span class="badge"><i class="fas fa-bolt"></i> SPICE</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <div class="skill-badges">
+                        <span class="badge"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="badge"><i class="fab fa-python"></i> Pyenv</span>
+                        <span class="badge"><i class="fas fa-file-excel"></i> VBA</span>
+                        <span class="badge"><i class="fab fa-slack"></i> Slack API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn carousel-btn-left" id="carousel-left" aria-label="Previous project">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-track-container">
+                    <div class="carousel-track" id="carousel-track">
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-hard-hat"></i></div>
+                        <h3>PPE Tracking Web Application</h3>
+                        <p>Transformed a manual PPE tracking system into an automated Flask web app serving 6 users managing 24 items. Evolved from VBA macros → Python script → full web application over 3 months.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Real-time inventory tracking</li>
+                                <li>Issuance logging & activity history</li>
+                                <li>Multi-site support</li>
+                                <li>Slack integration for monitoring reports</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>Flask</span><span>SQLite</span><span>HTML/CSS</span><span>Python</span><span>AWS EC2</span>
+                        </div>
+                        <a href="https://github.com/adrimur12/ppe-tracking-app" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>Team Shift Planner</h3>
+                        <p>Built a lightweight HTML-based scheduling application for managing team rotas, providing a clear visual overview of shifts and assignments for operational planning.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Visual shift planner</li>
+                                <li>Easy-to-update interface</li>
+                                <li>Responsive design</li>
+                                <li>Accessible from any device</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
+                        </div>
+                        <a href="https://github.com/adrimur12/team-shift-planner" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-hdd"></i></div>
+                        <h3>SSD Health Monitoring Automation</h3>
+                        <p>Developed an automated script that monitors SSD health status across site devices, posting real-time alerts and results to a dedicated Slack channel for proactive hardware management.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Automated health checks</li>
+                                <li>Real-time Slack alerts</li>
+                                <li>Proactive failure prevention</li>
+                                <li>Reduced manual device inspections</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>Python</span><span>Automation</span><span>Slack API</span>
+                        </div>
+                        <a href="https://github.com/adrimur12/ssd-health-monitor" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>Workforce & Device Lifecycle Analytics Dashboard</h3>
+                        <p>Designed and built an interactive QuickSight dashboard for workforce and device lifecycle data analysis, tracking employees, computers, thin clients, and other equipment through their full lifecycle stages.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Interactive filters & KPI metrics</li>
+                                <li>Lifecycle stage tracking (people & devices)</li>
+                                <li>Computer & thin client fleet visibility</li>
+                                <li>Trend analysis & multi-team reporting</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>QuickSight</span><span>SPICE</span><span>SQL</span><span>Data Visualization</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fab fa-python"></i></div>
+                        <h3>Python Automation Scripts</h3>
+                        <p>Developed a collection of Python scripts to automate repetitive tasks, reducing manual data entry and reporting time for the operations team. Served as the foundation before evolving into full web applications.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Automated reporting</li>
+                                <li>Data validation & processing</li>
+                                <li>Time savings</li>
+                                <li>Precursor to full web app development</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>Python</span><span>Automation</span><span>Scripting</span>
+                        </div>
+                        <a href="https://github.com/adrimur12/python-automation-scripts" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fab fa-slack"></i></div>
+                        <h3>Automated Slack Reporting System</h3>
+                        <p>Built a Slack integration that automatically sends PPE monitoring reports and SSD health alerts to dedicated channels, keeping teams informed without manual intervention.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>Scheduled PPE reports</li>
+                                <li>Real-time SSD health alerts</li>
+                                <li>Multi-channel distribution</li>
+                                <li>Zero manual intervention</li>
+                            </ul>
+                        </div>
+                        <div class="project-tags">
+                            <span>Python</span><span>Slack API</span><span>Automation</span>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-btn-right" id="carousel-right" aria-label="Next project">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="carousel-dots" id="carousel-dots"></div>
+            <div class="carousel-progress">
+                <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How I Work -->
+    <section class="section section-alt" id="journey">
+        <div class="container">
+            <h2 class="section-title">How I Work</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h3>Identify the Problem</h3>
+                    <p>I look for manual, repetitive processes that waste time and introduce errors. If someone's copying data between spreadsheets, there's a better way.</p>
+                </div>
+                <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h3>Prototype Fast</h3>
+                    <p>I build a working proof of concept quickly — sometimes a script, sometimes a basic app. The goal is to validate the solution before investing more time.</p>
+                </div>
+                <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h3>Deploy & Iterate</h3>
+                    <p>Once validated, I build it out properly — deploy it, get feedback, and improve. Real users shape the final product.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section class="section" id="connect">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="connect-text">Interested in collaborating or just want to say hello?</p>
+            <div class="connect-links">
+                <a href="https://www.linkedin.com/in/adrian-muresan92/" class="connect-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/adrimur12" class="connect-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Adrian. Built with purpose.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

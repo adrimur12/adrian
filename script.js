@@ -1,0 +1,196 @@
+// === Theme Toggle ===
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = themeToggle.querySelector('i');
+const savedTheme = localStorage.getItem('theme') || 'dark';
+
+if (savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeIcon.classList.replace('fa-moon', 'fa-sun');
+}
+
+themeToggle.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+// === Typing Effect ===
+const roles = ['Web Developer', 'Automation Engineer', 'Data Analyst'];
+const typedEl = document.getElementById('typed-role');
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeRole() {
+    const current = roles[roleIndex];
+    if (isDeleting) {
+        typedEl.textContent = current.substring(0, charIndex--);
+        if (charIndex < 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(typeRole, 400);
+            return;
+        }
+        setTimeout(typeRole, 40);
+    } else {
+        typedEl.textContent = current.substring(0, charIndex++);
+        if (charIndex > current.length) {
+            isDeleting = true;
+            setTimeout(typeRole, 1800);
+            return;
+        }
+        setTimeout(typeRole, 80);
+    }
+}
+typeRole();
+
+// === Navbar Scroll ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// === Mobile Nav Toggle ===
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+
+navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+    });
+});
+
+// === Carousel (Sliding) ===
+(function() {
+    var track = document.getElementById('carousel-track');
+    var btnLeft = document.getElementById('carousel-left');
+    var btnRight = document.getElementById('carousel-right');
+    var dotsContainer = document.getElementById('carousel-dots');
+    var progressBar = document.getElementById('carousel-progress-bar');
+    var cards = Array.from(track.querySelectorAll('.project-card'));
+    var currentIndex = 0;
+    var autoPlay = null;
+    var progressStart = Date.now();
+    var autoInterval = 5000;
+    var cardWidth = 0;
+    var gap = 24;
+
+    // Create dots
+    cards.forEach(function(_, i) {
+        var dot = document.createElement('button');
+        dot.classList.add('carousel-dot');
+        dot.setAttribute('aria-label', 'Go to project ' + (i + 1));
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', function() {
+            goToSlide(i);
+            resetTimer();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    var dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+
+    function calculateOffset() {
+        cardWidth = cards[0].offsetWidth;
+        var wrapper = document.querySelector('.carousel-wrapper');
+        var wrapperWidth = wrapper.offsetWidth;
+        var padding = 80;
+        var availableWidth = wrapperWidth - (padding * 2);
+        var totalCardSpace = cardWidth + gap;
+        var offset = (availableWidth / 2) - (cardWidth / 2) - (currentIndex * totalCardSpace);
+        return offset;
+    }
+
+    function goToSlide(index) {
+        currentIndex = ((index % cards.length) + cards.length) % cards.length;
+
+        var offset = calculateOffset();
+        track.style.transform = 'translateX(' + offset + 'px)';
+
+        // Update active class
+        cards.forEach(function(card, i) {
+            card.classList.toggle('active', i === currentIndex);
+        });
+
+        // Update dots
+        dots.forEach(function(dot, i) {
+            dot.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function resetTimer() {
+        clearInterval(autoPlay);
+        progressStart = Date.now();
+        autoPlay = setInterval(function() {
+            goToSlide(currentIndex + 1);
+            progressStart = Date.now();
+        }, autoInterval);
+    }
+
+    function updateProgress() {
+        if (autoPlay !== null) {
+            var elapsed = Date.now() - progressStart;
+            var pct = Math.min((elapsed / autoInterval) * 100, 100);
+            progressBar.style.width = pct + '%';
+        }
+        requestAnimationFrame(updateProgress);
+    }
+
+    btnLeft.addEventListener('click', function() {
+        goToSlide(currentIndex - 1);
+        resetTimer();
+    });
+
+    btnRight.addEventListener('click', function() {
+        goToSlide(currentIndex + 1);
+        resetTimer();
+    });
+
+    // Pause on hover over any card
+    cards.forEach(function(card) {
+        card.addEventListener('mouseenter', function() {
+            clearInterval(autoPlay);
+            autoPlay = null;
+            progressBar.style.width = '0%';
+        });
+        card.addEventListener('mouseleave', function() {
+            resetTimer();
+        });
+    });
+
+    // Handle resize
+    window.addEventListener('resize', function() {
+        goToSlide(currentIndex);
+    });
+
+    // Start
+    goToSlide(0);
+    resetTimer();
+    updateProgress();
+})();
+
+// === Active Nav Link ===
+var sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', function() {
+    var scrollY = window.scrollY + 100;
+    sections.forEach(function(section) {
+        var top = section.offsetTop;
+        var height = section.offsetHeight;
+        var id = section.getAttribute('id');
+        var link = document.querySelector('.nav-links a[href="#' + id + '"]');
+        if (link) {
+            link.classList.toggle('active', scrollY >= top && scrollY < top + height);
+        }
+    });
+});
