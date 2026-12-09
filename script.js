@@ -186,16 +186,48 @@ navLinks.querySelectorAll('a').forEach(link => {
 })();
 
 // === Active Nav Link ===
-var sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', function() {
-    var scrollY = window.scrollY + 100;
+var sections = Array.from(document.querySelectorAll('section[id]'));
+var navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+var clickedId = null;   // set while a nav-click smooth scroll is in progress
+var clickTimer = null;
+
+function setActive(id) {
+    navAnchors.forEach(function(a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+}
+
+function updateActiveNav() {
+    // Last section whose top has passed the line just under the navbar
+    var line = 120;
+    var current = null;
     sections.forEach(function(section) {
-        var top = section.offsetTop;
-        var height = section.offsetHeight;
-        var id = section.getAttribute('id');
-        var link = document.querySelector('.nav-links a[href="#' + id + '"]');
-        if (link) {
-            link.classList.toggle('active', scrollY >= top && scrollY < top + height);
-        }
+        if (section.getBoundingClientRect().top <= line) current = section.id;
+    });
+    // At the very bottom, highlight the last section
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
+    }
+    setActive(current);
+}
+
+// Clicked link wins during the smooth scroll, so intermediate sections don't flash
+navAnchors.forEach(function(a) {
+    a.addEventListener('click', function() {
+        clickedId = a.getAttribute('href').slice(1);
+        setActive(clickedId);
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(function() { clickedId = null; updateActiveNav(); }, 1000);
     });
 });
+
+window.addEventListener('scroll', function() {
+    if (clickedId) {
+        // Keep waiting until scrolling settles
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(function() { clickedId = null; updateActiveNav(); }, 150);
+        return;
+    }
+    updateActiveNav();
+});
+window.addEventListener('load', updateActiveNav);
