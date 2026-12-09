@@ -189,7 +189,6 @@ navLinks.querySelectorAll('a').forEach(link => {
 var sections = Array.from(document.querySelectorAll('section[id]'));
 var navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
 var clickedId = null;   // set while a nav-click smooth scroll is in progress
-var clickTimer = null;
 
 function setActive(id) {
     navAnchors.forEach(function(a) {
@@ -216,18 +215,20 @@ navAnchors.forEach(function(a) {
     a.addEventListener('click', function() {
         clickedId = a.getAttribute('href').slice(1);
         setActive(clickedId);
-        clearTimeout(clickTimer);
-        clickTimer = setTimeout(function() { clickedId = null; updateActiveNav(); }, 1000);
     });
 });
 
+// The clicked link stays active until the user scrolls manually. This matters for
+// sections near the page bottom that can't reach the top of the viewport.
+function releaseClick() {
+    if (clickedId) { clickedId = null; updateActiveNav(); }
+}
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {
+    window.addEventListener(evt, releaseClick, { passive: true });
+});
+
 window.addEventListener('scroll', function() {
-    if (clickedId) {
-        // Keep waiting until scrolling settles
-        clearTimeout(clickTimer);
-        clickTimer = setTimeout(function() { clickedId = null; updateActiveNav(); }, 150);
-        return;
-    }
+    if (clickedId) return;
     updateActiveNav();
 });
 window.addEventListener('load', updateActiveNav);
