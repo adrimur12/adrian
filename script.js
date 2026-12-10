@@ -61,19 +61,30 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
 
-navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-});
+function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    navToggle.classList.toggle('open', open);
+    navbar.classList.toggle('menu-open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+}
 
-const navClose = document.getElementById('nav-close');
-navClose.addEventListener('click', () => {
-    navLinks.classList.remove('open');
+navToggle.addEventListener('click', () => {
+    setMenu(!navLinks.classList.contains('open'));
 });
 
 navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-    });
+    link.addEventListener('click', () => setMenu(false));
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+});
+
+// Close the menu if the window grows back to desktop width
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) setMenu(false);
 });
 
 // === Carousel (Sliding) ===
