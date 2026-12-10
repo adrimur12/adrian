@@ -514,15 +514,19 @@ ul { list-style: none; }
     padding: 12px;
 }
 
-.carousel-btn:hover {
+/* Blue ring drawn on the circle itself (border + box-shadow), not a scaled
+   button or square outline, so the wrapper's overflow: hidden can't clip it */
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 4px 20px var(--accent-glow);
-    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    outline: none;
 }
 
-.carousel-btn-left { left: 0; }
-.carousel-btn-right { right: 0; }
+/* Inset from the wrapper edge so the 3px ring has room */
+.carousel-btn-left { left: 6px; }
+.carousel-btn-right { right: 6px; }
 
 .carousel-controls {
     display: flex;
@@ -1005,9 +1009,9 @@ ul { list-style: none; }
         gap: 24px;
     }
 
-    /* Side gutters reserve room for the arrows: 36px button + 16px gap */
+    /* Side gutters reserve room for the arrows: 6px inset + 36px button + 12px gap */
     .carousel-wrapper {
-        padding: 20px 52px;
+        padding: 20px 54px;
     }
 
     /* Clip side cards so no text sits under the arrows */
@@ -1016,7 +1020,7 @@ ul { list-style: none; }
     }
 
     .project-card {
-        width: min(260px, calc(100vw - 40px - 104px));
+        width: min(260px, calc(100vw - 40px - 108px));
         min-width: 0;
         flex-shrink: 0;
         padding: 20px;
@@ -1134,13 +1138,13 @@ ul { list-style: none; }
         margin-top: 10px;
     }
 
-    /* 32px button + 12px gap */
+    /* 6px inset + 32px button + 10px gap */
     .carousel-wrapper {
-        padding: 16px 44px;
+        padding: 16px 48px;
     }
 
     .project-card {
-        width: min(240px, calc(100vw - 32px - 88px));
+        width: min(240px, calc(100vw - 32px - 96px));
         padding: 16px;
     }
 
