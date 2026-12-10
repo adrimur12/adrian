@@ -244,10 +244,20 @@ window.addEventListener('resize', () => {
         if (e.key === 'ArrowRight') { goToSlide(currentIndex + 1); restartTimer(); }
     });
 
-    // Pause while hovering or while keyboard focus is inside the carousel
-    wrapper.addEventListener('mouseenter', () => { paused.hover = true; syncPlayback(); });
-    wrapper.addEventListener('mouseleave', () => { paused.hover = false; syncPlayback(); });
-    wrapper.addEventListener('focusin', () => { paused.focus = true; syncPlayback(); });
+    // Pause while a real mouse hovers. Touch taps fire a fake mouseenter with no
+    // mouseleave, so pointer events filtered to pointerType 'mouse' are used instead.
+    wrapper.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') { paused.hover = true; syncPlayback(); }
+    });
+    wrapper.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') { paused.hover = false; syncPlayback(); }
+    });
+
+    // Pause while keyboard focus is inside. Mouse clicks also focus buttons in
+    // Chrome/Edge, so only count focus the browser marks as :focus-visible.
+    wrapper.addEventListener('focusin', (e) => {
+        if (e.target.matches(':focus-visible')) { paused.focus = true; syncPlayback(); }
+    });
     wrapper.addEventListener('focusout', (e) => {
         if (!wrapper.contains(e.relatedTarget)) { paused.focus = false; syncPlayback(); }
     });
@@ -338,3 +348,75 @@ window.addEventListener('scroll', () => {
     if (!clickedId) updateActiveNav();
 }, { passive: true });
 window.addEventListener('load', updateActiveNav);
+
+// === Analytics consent ===
+// Google Analytics is only loaded after the visitor clicks Accept (UK GDPR / PECR).
+(() => {
+    const GA_ID = 'G-HYCTTDJLRN';
+    const STORAGE_KEY = 'analytics-consent'; // 'granted' | 'denied'
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('cookie-accept');
+    const declineBtn = document.getElementById('cookie-decline');
+    const settingsBtn = document.getElementById('cookie-settings');
+    let gaLoaded = false;
+
+    function loadAnalytics() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+        document.head.appendChild(s);
+    }
+
+    // Remove GA cookies (_ga, _ga_XXXX) if consent is withdrawn
+    function clearAnalyticsCookies() {
+        const host = location.hostname;
+        document.cookie.split(';').forEach((c) => {
+            const name = c.split('=')[0].trim();
+            if (name.startsWith('_ga')) {
+                const expire = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                document.cookie = expire;
+                document.cookie = expire + '; domain=' + host;
+                document.cookie = expire + '; domain=.' + host;
+            }
+        });
+    }
+
+    function showBanner() {
+        banner.hidden = false;
+        acceptBtn.focus({ preventScroll: true });
+    }
+
+    function hideBanner() {
+        banner.hidden = true;
+    }
+
+    acceptBtn.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, 'granted');
+        hideBanner();
+        loadAnalytics();
+    });
+
+    declineBtn.addEventListener('click', () => {
+        const wasGranted = localStorage.getItem(STORAGE_KEY) === 'granted';
+        localStorage.setItem(STORAGE_KEY, 'denied');
+        hideBanner();
+        clearAnalyticsCookies();
+        // A loaded GA script can't be unloaded, so reload to stop it
+        if (wasGranted && gaLoaded) location.reload();
+    });
+
+    settingsBtn.addEventListener('click', showBanner);
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'granted') {
+        loadAnalytics();
+    } else if (saved !== 'denied') {
+        banner.hidden = false; // first visit: show without stealing focus
+    }
+})();

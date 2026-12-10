@@ -27,16 +27,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=5">
-
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYCTTDJLRN"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-HYCTTDJLRN');
-    </script>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <!-- Google Analytics is loaded by script.js only after cookie consent -->
 </head>
 <body>
     <!-- Navigation -->
@@ -341,8 +333,18 @@
     <!-- Footer -->
     <footer class="footer">
         <p>&copy; 2026 Adrian. Built with purpose.</p>
+        <button class="footer-link" id="cookie-settings" type="button">Cookie settings</button>
     </footer>
 
-    <script src="script.js?v=5"></script>
+    <!-- Cookie consent banner (shown by script.js) -->
+    <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+        <p>I use Google Analytics cookies to see how visitors find and use this site. Is that OK?</p>
+        <div class="cookie-actions">
+            <button class="btn btn-outline" id="cookie-decline" type="button">Decline</button>
+            <button class="btn btn-primary" id="cookie-accept" type="button">Accept</button>
+        </div>
+    </div>
+
+    <script src="script.js?v=6"></script>
 </body>
 </html>

@@ -53,6 +53,13 @@ a {
 
 ul { list-style: none; }
 
+/* Visible keyboard focus on the dark and light themes */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .container {
     max-width: 1100px;
     margin: 0 auto;
@@ -172,6 +179,7 @@ ul { list-style: none; }
 /* === Hero === */
 .hero {
     min-height: 100vh;
+    min-height: 100svh; /* excludes the mobile address bar */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -236,7 +244,7 @@ ul { list-style: none; }
 }
 
 .hero-roles {
-    height: 32px;
+    min-height: 32px;
     margin-bottom: 40px;
     font-size: 1rem;
     color: var(--accent);
@@ -778,6 +786,65 @@ ul { list-style: none; }
     font-size: 0.85rem;
 }
 
+.footer-link {
+    margin-top: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+/* === Cookie banner === */
+.cookie-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 1001;
+    width: calc(100% - 32px);
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+.cookie-banner p {
+    flex: 1;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.cookie-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cookie-actions .btn {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+}
+
 /* === Responsive === */
 
 /* Large tablets / small laptops (1024px) */
@@ -961,9 +1028,6 @@ ul { list-style: none; }
         font-size: 0.85rem;
     }
 
-    .carousel-btn-left { left: 0; }
-    .carousel-btn-right { right: 0; }
-
     .process-grid {
         flex-direction: column;
         gap: 16px;
@@ -1086,9 +1150,6 @@ ul { list-style: none; }
         font-size: 0.75rem;
     }
 
-    .carousel-btn-left { left: 0; }
-    .carousel-btn-right { right: 0; }
-
     .carousel-dots {
         gap: 6px;
     }
@@ -1105,6 +1166,19 @@ ul { list-style: none; }
     .footer {
         padding: 24px 16px;
         font-size: 0.8rem;
+    }
+
+    .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        bottom: 12px;
+    }
+
+    .cookie-actions .btn {
+        flex: 1;
+        width: auto;
+        max-width: none;
     }
 }
 
