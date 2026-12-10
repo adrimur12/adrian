@@ -1,61 +1,75 @@
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // === Theme Toggle ===
+// The saved theme is applied by an inline script in <head>; this only syncs the icon and handles clicks.
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = themeToggle.querySelector('i');
-const savedTheme = localStorage.getItem('theme') || 'dark';
 
-if (savedTheme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    themeIcon.classList.replace('fa-moon', 'fa-sun');
+function isLightTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
 }
 
+function syncThemeIcon() {
+    const light = isLightTheme();
+    themeIcon.classList.toggle('fa-sun', light);
+    themeIcon.classList.toggle('fa-moon', !light);
+    themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+}
+
+syncThemeIcon();
+
 themeToggle.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLight) {
+    if (isLightTheme()) {
         document.documentElement.removeAttribute('data-theme');
-        themeIcon.classList.replace('fa-sun', 'fa-moon');
         localStorage.setItem('theme', 'dark');
     } else {
         document.documentElement.setAttribute('data-theme', 'light');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
         localStorage.setItem('theme', 'light');
     }
+    syncThemeIcon();
 });
 
 // === Typing Effect ===
 const roles = ['Web Developer', 'Automation Engineer', 'Data Analyst'];
 const typedEl = document.getElementById('typed-role');
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
 
-function typeRole() {
-    const current = roles[roleIndex];
-    if (isDeleting) {
-        typedEl.textContent = current.substring(0, charIndex--);
-        if (charIndex < 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            setTimeout(typeRole, 400);
-            return;
+if (prefersReducedMotion) {
+    // No animation: show all roles at once
+    typedEl.textContent = roles.join(' · ');
+} else {
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    const typeRole = () => {
+        const current = roles[roleIndex];
+        if (isDeleting) {
+            typedEl.textContent = current.substring(0, charIndex--);
+            if (charIndex < 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeRole, 400);
+                return;
+            }
+            setTimeout(typeRole, 40);
+        } else {
+            typedEl.textContent = current.substring(0, charIndex++);
+            if (charIndex > current.length) {
+                isDeleting = true;
+                setTimeout(typeRole, 1800);
+                return;
+            }
+            setTimeout(typeRole, 80);
         }
-        setTimeout(typeRole, 40);
-    } else {
-        typedEl.textContent = current.substring(0, charIndex++);
-        if (charIndex > current.length) {
-            isDeleting = true;
-            setTimeout(typeRole, 1800);
-            return;
-        }
-        setTimeout(typeRole, 80);
-    }
+    };
+    typeRole();
 }
-typeRole();
 
 // === Navbar Scroll ===
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
+}, { passive: true });
 
 // === Mobile Nav Toggle ===
 const navToggle = document.getElementById('nav-toggle');
@@ -75,7 +89,7 @@ navToggle.addEventListener('click', () => {
     setMenu(!navLinks.classList.contains('open'));
 });
 
-navLinks.querySelectorAll('a').forEach(link => {
+navLinks.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
 });
 
@@ -91,131 +105,207 @@ window.addEventListener('resize', () => {
 });
 
 // === Carousel (Sliding) ===
-(function() {
-    var track = document.getElementById('carousel-track');
-    var btnLeft = document.getElementById('carousel-left');
-    var btnRight = document.getElementById('carousel-right');
-    var dotsContainer = document.getElementById('carousel-dots');
-    var progressBar = document.getElementById('carousel-progress-bar');
-    var cards = Array.from(track.querySelectorAll('.project-card'));
-    var currentIndex = 0;
-    var autoPlay = null;
-    var progressStart = Date.now();
-    var autoInterval = 5000;
-    var cardWidth = 0;
-    var gap = 24;
+(() => {
+    const wrapper = document.querySelector('.carousel-wrapper');
+    const track = document.getElementById('carousel-track');
+    const btnLeft = document.getElementById('carousel-left');
+    const btnRight = document.getElementById('carousel-right');
+    const dotsContainer = document.getElementById('carousel-dots');
+    const progressBar = document.getElementById('carousel-progress-bar');
+    const pauseBtn = document.getElementById('carousel-pause');
+    const pauseIcon = pauseBtn.querySelector('i');
+    const section = document.getElementById('projects');
+    const cards = Array.from(track.querySelectorAll('.project-card'));
+    const autoInterval = 5000;
+
+    let currentIndex = 0;
+    let autoPlay = null;
+    let progressStart = 0;
+    let rafId = null;
+
+    // Reasons the slideshow is stopped. It only plays when all are false.
+    const paused = {
+        user: prefersReducedMotion, // pause button (on by default for reduced motion)
+        hover: false,
+        focus: false,
+        offscreen: true,            // updated by IntersectionObserver
+    };
 
     // Create dots
-    cards.forEach(function(_, i) {
-        var dot = document.createElement('button');
-        dot.classList.add('carousel-dot');
+    const dots = cards.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot';
         dot.setAttribute('aria-label', 'Go to project ' + (i + 1));
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', function() {
+        dot.addEventListener('click', () => {
             goToSlide(i);
-            resetTimer();
+            restartTimer();
         });
         dotsContainer.appendChild(dot);
+        return dot;
     });
 
-    var dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
-
     function calculateOffset() {
-        cardWidth = cards[0].offsetWidth;
-        var wrapper = document.querySelector('.carousel-wrapper');
-        var wrapperWidth = wrapper.offsetWidth;
-        var padding = parseFloat(getComputedStyle(wrapper).paddingLeft) || 0;
-        var availableWidth = wrapperWidth - (padding * 2);
-        var totalCardSpace = cardWidth + gap;
-        var offset = (availableWidth / 2) - (cardWidth / 2) - (currentIndex * totalCardSpace);
-        return offset;
+        const cardWidth = cards[0].offsetWidth;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const padding = parseFloat(getComputedStyle(wrapper).paddingLeft) || 0;
+        const availableWidth = wrapper.offsetWidth - padding * 2;
+        return availableWidth / 2 - cardWidth / 2 - currentIndex * (cardWidth + gap);
     }
 
     function goToSlide(index) {
         currentIndex = ((index % cards.length) + cards.length) % cards.length;
+        track.style.transform = 'translateX(' + calculateOffset() + 'px)';
 
-        var offset = calculateOffset();
-        track.style.transform = 'translateX(' + offset + 'px)';
-
-        // Update active class
-        cards.forEach(function(card, i) {
-            card.classList.toggle('active', i === currentIndex);
+        cards.forEach((card, i) => {
+            const active = i === currentIndex;
+            card.classList.toggle('active', active);
+            // Hidden cards can't be tabbed into or read out
+            card.inert = !active;
+            card.setAttribute('aria-hidden', String(!active));
         });
 
-        // Update dots
-        dots.forEach(function(dot, i) {
-            dot.classList.toggle('active', i === currentIndex);
+        dots.forEach((dot, i) => {
+            const active = i === currentIndex;
+            dot.classList.toggle('active', active);
+            dot.setAttribute('aria-current', active ? 'true' : 'false');
         });
     }
 
-    function resetTimer() {
-        clearInterval(autoPlay);
-        progressStart = Date.now();
-        autoPlay = setInterval(function() {
-            goToSlide(currentIndex + 1);
-            progressStart = Date.now();
-        }, autoInterval);
+    // --- Autoplay + progress bar ---
+    function shouldPlay() {
+        return !Object.values(paused).some(Boolean);
     }
 
     function updateProgress() {
-        if (autoPlay !== null) {
-            var elapsed = Date.now() - progressStart;
-            var pct = Math.min((elapsed / autoInterval) * 100, 100);
-            progressBar.style.width = pct + '%';
-        }
-        requestAnimationFrame(updateProgress);
+        const pct = Math.min(((Date.now() - progressStart) / autoInterval) * 100, 100);
+        progressBar.style.width = pct + '%';
+        rafId = requestAnimationFrame(updateProgress);
     }
 
-    btnLeft.addEventListener('click', function() {
+    function stop() {
+        clearInterval(autoPlay);
+        cancelAnimationFrame(rafId);
+        autoPlay = null;
+        rafId = null;
+        progressBar.style.width = '0%';
+    }
+
+    function start() {
+        stop();
+        progressStart = Date.now();
+        autoPlay = setInterval(() => {
+            goToSlide(currentIndex + 1);
+            progressStart = Date.now();
+        }, autoInterval);
+        rafId = requestAnimationFrame(updateProgress);
+    }
+
+    // Start or stop to match the current pause reasons
+    function syncPlayback() {
+        if (shouldPlay()) {
+            if (autoPlay === null) start();
+        } else {
+            stop();
+        }
+    }
+
+    // After a manual slide change, give the user a full interval on the new card
+    function restartTimer() {
+        if (shouldPlay()) start();
+    }
+
+    // --- Controls ---
+    btnLeft.addEventListener('click', () => {
         goToSlide(currentIndex - 1);
-        resetTimer();
+        restartTimer();
     });
 
-    btnRight.addEventListener('click', function() {
+    btnRight.addEventListener('click', () => {
         goToSlide(currentIndex + 1);
-        resetTimer();
+        restartTimer();
     });
 
-    // Pause on hover over any card
-    cards.forEach(function(card) {
-        card.addEventListener('mouseenter', function() {
-            clearInterval(autoPlay);
-            autoPlay = null;
-            progressBar.style.width = '0%';
-        });
-        card.addEventListener('mouseleave', function() {
-            resetTimer();
-        });
+    function renderPauseButton() {
+        pauseIcon.classList.toggle('fa-pause', !paused.user);
+        pauseIcon.classList.toggle('fa-play', paused.user);
+        pauseBtn.setAttribute('aria-label', paused.user ? 'Play slideshow' : 'Pause slideshow');
+        pauseBtn.setAttribute('aria-pressed', String(paused.user));
+    }
+
+    pauseBtn.addEventListener('click', () => {
+        paused.user = !paused.user;
+        renderPauseButton();
+        syncPlayback();
     });
 
-    // Handle resize
-    window.addEventListener('resize', function() {
-        goToSlide(currentIndex);
+    // Keyboard arrows when focus is inside the carousel
+    wrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { goToSlide(currentIndex - 1); restartTimer(); }
+        if (e.key === 'ArrowRight') { goToSlide(currentIndex + 1); restartTimer(); }
     });
+
+    // Pause while hovering or while keyboard focus is inside the carousel
+    wrapper.addEventListener('mouseenter', () => { paused.hover = true; syncPlayback(); });
+    wrapper.addEventListener('mouseleave', () => { paused.hover = false; syncPlayback(); });
+    wrapper.addEventListener('focusin', () => { paused.focus = true; syncPlayback(); });
+    wrapper.addEventListener('focusout', (e) => {
+        if (!wrapper.contains(e.relatedTarget)) { paused.focus = false; syncPlayback(); }
+    });
+
+    // --- Touch swipe ---
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    track.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        // Mostly horizontal and long enough to be a deliberate swipe
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            goToSlide(currentIndex + (dx < 0 ? 1 : -1));
+            restartTimer();
+        }
+    }, { passive: true });
+
+    // --- Only run while the Projects section is on screen ---
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            paused.offscreen = !entries[0].isIntersecting;
+            syncPlayback();
+        }, { threshold: 0.2 }).observe(section);
+    } else {
+        paused.offscreen = false;
+    }
+
+    window.addEventListener('resize', () => goToSlide(currentIndex));
 
     // Start
     goToSlide(0);
-    resetTimer();
-    updateProgress();
+    renderPauseButton();
+    syncPlayback();
 })();
 
 // === Active Nav Link ===
-var sections = Array.from(document.querySelectorAll('section[id]'));
-var navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-var clickedId = null;   // set while a nav-click smooth scroll is in progress
+const sections = Array.from(document.querySelectorAll('section[id]'));
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+let clickedId = null; // set after a nav click, until the user scrolls manually
 
 function setActive(id) {
-    navAnchors.forEach(function(a) {
+    navAnchors.forEach((a) => {
         a.classList.toggle('active', a.getAttribute('href') === '#' + id);
     });
 }
 
 function updateActiveNav() {
     // Last section whose top has passed the line just under the navbar
-    var line = 120;
-    var current = null;
-    sections.forEach(function(section) {
-        if (section.getBoundingClientRect().top <= line) current = section.id;
+    const line = 120;
+    let current = null;
+    sections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= line) current = s.id;
     });
     // At the very bottom, highlight the last section
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
@@ -224,9 +314,9 @@ function updateActiveNav() {
     setActive(current);
 }
 
-// Clicked link wins during the smooth scroll, so intermediate sections don't flash
-navAnchors.forEach(function(a) {
-    a.addEventListener('click', function() {
+// The clicked link wins during the smooth scroll, so sections passed on the way don't flash
+navAnchors.forEach((a) => {
+    a.addEventListener('click', () => {
         clickedId = a.getAttribute('href').slice(1);
         setActive(clickedId);
     });
@@ -235,14 +325,16 @@ navAnchors.forEach(function(a) {
 // The clicked link stays active until the user scrolls manually. This matters for
 // sections near the page bottom that can't reach the top of the viewport.
 function releaseClick() {
-    if (clickedId) { clickedId = null; updateActiveNav(); }
+    if (clickedId) {
+        clickedId = null;
+        updateActiveNav();
+    }
 }
-['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((evt) => {
     window.addEventListener(evt, releaseClick, { passive: true });
 });
 
-window.addEventListener('scroll', function() {
-    if (clickedId) return;
-    updateActiveNav();
-});
+window.addEventListener('scroll', () => {
+    if (!clickedId) updateActiveNav();
+}, { passive: true });
 window.addEventListener('load', updateActiveNav);

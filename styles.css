@@ -7,6 +7,8 @@
     --text-secondary: #94a3b8;
     --accent: #06b6d4;
     --accent-glow: rgba(6, 182, 212, 0.3);
+    --accent-soft: rgba(6, 182, 212, 0.1);
+    --accent-tint: rgba(6, 182, 212, 0.08);
     --border: #1e293b;
     --radius: 12px;
     --transition: 0.3s ease;
@@ -20,6 +22,8 @@
     --text-secondary: #475569;
     --accent: #0891b2;
     --accent-glow: rgba(8, 145, 178, 0.2);
+    --accent-soft: rgba(8, 145, 178, 0.1);
+    --accent-tint: rgba(8, 145, 178, 0.08);
     --border: #e2e8f0;
 }
 
@@ -283,7 +287,7 @@ ul { list-style: none; }
 }
 
 .btn-outline:hover {
-    background: rgba(6, 182, 212, 0.1);
+    background: var(--accent-soft);
     transform: translateY(-2px);
 }
 
@@ -357,7 +361,7 @@ ul { list-style: none; }
 .highlight-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 8px 32px var(--accent-soft);
 }
 
 .highlight-card i {
@@ -475,7 +479,7 @@ ul { list-style: none; }
     opacity: 1;
     transform: scale(1);
     filter: blur(0);
-    box-shadow: 0 20px 60px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 20px 60px var(--accent-soft);
 }
 
 .project-card.active::before {
@@ -512,11 +516,38 @@ ul { list-style: none; }
 .carousel-btn-left { left: 0; }
 .carousel-btn-right { right: 0; }
 
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
 .carousel-dots {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 8px;
+}
+
+.carousel-pause {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.carousel-pause:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .carousel-dot {
@@ -556,7 +587,7 @@ ul { list-style: none; }
 .project-icon {
     width: 48px;
     height: 48px;
-    background: rgba(6, 182, 212, 0.1);
+    background: var(--accent-soft);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -608,7 +639,7 @@ ul { list-style: none; }
 }
 
 .project-tags span {
-    background: rgba(6, 182, 212, 0.1);
+    background: var(--accent-soft);
     color: var(--accent);
     padding: 4px 10px;
     border-radius: 4px;
@@ -660,14 +691,14 @@ ul { list-style: none; }
 .process-step:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 8px 32px var(--accent-soft);
 }
 
 .process-number {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgba(6, 182, 212, 0.1);
+    background: var(--accent-soft);
     border: 2px solid var(--accent);
     display: flex;
     align-items: center;
@@ -725,7 +756,7 @@ ul { list-style: none; }
 .connect-link:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.1);
+    box-shadow: 0 8px 24px var(--accent-soft);
 }
 
 .connect-link i {
@@ -843,7 +874,7 @@ ul { list-style: none; }
 
     .nav-links a.active {
         color: var(--accent);
-        background: rgba(6, 182, 212, 0.08);
+        background: var(--accent-tint);
     }
 
     /* Dimmed page behind the open menu */
@@ -907,12 +938,6 @@ ul { list-style: none; }
         gap: 24px;
     }
 
-    .project-card {
-        width: 260px;
-        min-width: 260px;
-        padding: 20px;
-    }
-
     /* Side gutters reserve room for the arrows: 36px button + 16px gap */
     .carousel-wrapper {
         padding: 20px 52px;
@@ -927,6 +952,7 @@ ul { list-style: none; }
         width: min(260px, calc(100vw - 40px - 104px));
         min-width: 0;
         flex-shrink: 0;
+        padding: 20px;
     }
 
     .carousel-btn {
@@ -1005,12 +1031,6 @@ ul { list-style: none; }
         margin-bottom: 32px;
     }
 
-    .project-card {
-        width: 230px;
-        min-width: 230px;
-        padding: 16px;
-    }
-
     .project-card h3 {
         font-size: 0.9rem;
     }
@@ -1057,7 +1077,7 @@ ul { list-style: none; }
 
     .project-card {
         width: min(240px, calc(100vw - 32px - 88px));
-        min-width: 0;
+        padding: 16px;
     }
 
     .carousel-btn {
@@ -1085,5 +1105,22 @@ ul { list-style: none; }
     .footer {
         padding: 24px 16px;
         font-size: 0.8rem;
+    }
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .cursor {
+        display: none;
     }
 }

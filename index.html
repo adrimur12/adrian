@@ -8,17 +8,36 @@
     <meta property="og:title" content="Adrian | Tech Portfolio">
     <meta property="og:description" content="I build tools that solve real problems. From manual processes to automated web apps and dashboards.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://adrimur12.github.io/adrian/">
+    <meta property="og:image" content="https://adrimur12.github.io/adrian/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://adrimur12.github.io/adrian/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Apply the saved theme before first paint to avoid a dark flash -->
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYCTTDJLRN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HYCTTDJLRN');
+    </script>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-HYCTTDJLRN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -47,7 +66,7 @@
         <div class="hero-content">
             <p class="hero-greeting">Hello, I'm</p>
             <h1 class="hero-title">Adrian</h1>
-            <h2 class="hero-subtitle">I Build Tools That Solve Real Problems</h2>
+            <p class="hero-subtitle">I Build Tools That Solve Real Problems</p>
             <p class="hero-tagline">From manual processes to automated web apps and dashboards</p>
             <div class="hero-roles">
                 <span id="typed-role"></span><span class="cursor">|</span>
@@ -263,7 +282,12 @@
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
-            <div class="carousel-dots" id="carousel-dots"></div>
+            <div class="carousel-controls">
+                <div class="carousel-dots" id="carousel-dots"></div>
+                <button class="carousel-pause" id="carousel-pause" aria-label="Pause slideshow" aria-pressed="false">
+                    <i class="fas fa-pause"></i>
+                </button>
+            </div>
             <div class="carousel-progress">
                 <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
             </div>
@@ -319,6 +343,6 @@
         <p>&copy; 2026 Adrian. Built with purpose.</p>
     </footer>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>
