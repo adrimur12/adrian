@@ -60,11 +60,12 @@ window.addEventListener('scroll', () => {
 // === Mobile Nav Toggle ===
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
+const navBackdrop = document.getElementById('nav-backdrop');
 
 function setMenu(open) {
     navLinks.classList.toggle('open', open);
     navToggle.classList.toggle('open', open);
-    navbar.classList.toggle('menu-open', open);
+    navBackdrop.classList.toggle('show', open);
     navToggle.setAttribute('aria-expanded', open);
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
@@ -77,6 +78,8 @@ navToggle.addEventListener('click', () => {
 navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => setMenu(false));
 });
+
+navBackdrop.addEventListener('click', () => setMenu(false));
 
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMenu(false);
@@ -121,7 +124,7 @@ window.addEventListener('resize', () => {
         cardWidth = cards[0].offsetWidth;
         var wrapper = document.querySelector('.carousel-wrapper');
         var wrapperWidth = wrapper.offsetWidth;
-        var padding = 80;
+        var padding = parseFloat(getComputedStyle(wrapper).paddingLeft) || 0;
         var availableWidth = wrapperWidth - (padding * 2);
         var totalCardSpace = cardWidth + gap;
         var offset = (availableWidth / 2) - (cardWidth / 2) - (currentIndex * totalCardSpace);
