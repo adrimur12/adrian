@@ -74,19 +74,41 @@ ul { list-style: none; }
     right: 0;
     z-index: 1000;
     padding: 20px 0;
-    transition: var(--transition);
-    background: transparent;
+    /* Start from transparent values of the same properties the scrolled state uses.
+       Without a base border, the border's default colour (the near-white text colour)
+       and default width would animate in as a white flash under the navbar. */
+    background-color: rgba(10, 15, 28, 0);
+    border-bottom: 1px solid transparent;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    /* Animate only these properties, not 'all' */
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        -webkit-backdrop-filter 0.35s ease,
+        backdrop-filter 0.35s ease,
+        padding 0.35s ease;
 }
 
 .navbar.scrolled {
-    background: rgba(10, 15, 28, 0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background-color: rgba(10, 15, 28, 0.85);
+    border-bottom-color: var(--border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
     padding: 14px 0;
 }
 
+/* Light theme fades from transparent white to frosted white (never via grey) */
+[data-theme="light"] .navbar {
+    background-color: rgba(248, 250, 252, 0);
+}
+
 [data-theme="light"] .navbar.scrolled {
-    background: rgba(248, 250, 252, 0.95);
+    background-color: rgba(248, 250, 252, 0.85);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .nav-container {
