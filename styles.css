@@ -982,11 +982,6 @@ a, button {
         display: flex;
     }
 
-    .nav-logo {
-        margin-right: 0;
-        gap: 10px;
-    }
-
     .logo-mark {
         width: 38px;
         height: 38px;
@@ -994,12 +989,23 @@ a, button {
         border-radius: 10px;
     }
 
+    /* Mobile header: "A." mark left, theme toggle centred, hamburger right */
     .logo-text {
-        font-size: 1.1rem;
+        display: none;
     }
 
+    .nav-logo {
+        margin-right: auto;
+    }
+
+    /* Centred on the navbar itself (its containing block), so it sits in the true middle
+       whatever the widths of the logo and hamburger */
     .theme-toggle {
-        margin: 0 auto;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
     }
 
     /* Dropdown card under the navbar (the fixed navbar is its containing block) */
@@ -1300,13 +1306,6 @@ a, button {
         flex: 1;
         width: auto;
         max-width: none;
-    }
-}
-
-/* Very narrow phones: show only the "A." mark so the header doesn't crowd */
-@media (max-width: 360px) {
-    .logo-text {
-        display: none;
     }
 }
 
