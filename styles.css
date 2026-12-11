@@ -35,7 +35,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 96px; /* clears the taller navbar */
 }
 
 body {
@@ -73,7 +73,7 @@ ul { list-style: none; }
     left: 0;
     right: 0;
     z-index: 1000;
-    padding: 16px 0;
+    padding: 20px 0;
     transition: var(--transition);
     background: transparent;
 }
@@ -82,7 +82,7 @@ ul { list-style: none; }
     background: rgba(10, 15, 28, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 0;
+    padding: 14px 0;
 }
 
 [data-theme="light"] .navbar.scrolled {
@@ -97,11 +97,40 @@ ul { list-style: none; }
     align-items: center;
 }
 
+/* Logo: "A." monogram badge + "Adrian" wordmark */
 .nav-logo {
-    font-size: 1.5rem;
-    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     color: var(--text-primary);
     margin-right: auto;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 70%);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.logo-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.nav-logo:hover .logo-mark {
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transform: translateY(-1px);
 }
 
 .nav-logo .accent { color: var(--accent); }
@@ -148,13 +177,13 @@ ul { list-style: none; }
 
 .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 36px;
     align-items: center;
-    margin-right: 16px;
+    margin-right: 24px;
 }
 
 .nav-links a {
-    font-size: 0.9rem;
+    font-size: 1.02rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: var(--transition);
@@ -164,6 +193,29 @@ ul { list-style: none; }
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--accent);
+}
+
+/* Desktop only: accent underline that grows under the hovered/active link.
+   Scoped to desktop because the mobile dropdown uses ::after for its chevron. */
+@media (min-width: 769px) {
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+        transform: scaleX(1);
+    }
 }
 
 .nav-backdrop {
@@ -857,6 +909,16 @@ ul { list-style: none; }
         padding: 0 20px;
     }
 
+    /* Keep all five links on one line between 769px and 1024px */
+    .nav-links {
+        gap: 24px;
+        margin-right: 16px;
+    }
+
+    .nav-links a {
+        font-size: 0.95rem;
+    }
+
     .about-highlights {
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
@@ -879,6 +941,18 @@ ul { list-style: none; }
 
     .nav-logo {
         margin-right: 0;
+        gap: 10px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+        font-size: 1.15rem;
+        border-radius: 10px;
+    }
+
+    .logo-text {
+        font-size: 1.1rem;
     }
 
     .theme-toggle {
@@ -1183,6 +1257,13 @@ ul { list-style: none; }
         flex: 1;
         width: auto;
         max-width: none;
+    }
+}
+
+/* Very narrow phones: show only the "A." mark so the header doesn't crowd */
+@media (max-width: 360px) {
+    .logo-text {
+        display: none;
     }
 }
 
