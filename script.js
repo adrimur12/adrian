@@ -311,8 +311,10 @@ function setActive(id) {
 }
 
 function updateActiveNav() {
-    // Last section whose top has passed the line just under the navbar
-    const line = 120;
+    // Last section whose top has passed the middle of the screen. A line near the top
+    // (e.g. 120px) can't be reached by sections near the page bottom, because the page
+    // runs out of scroll first: "How I Work" was skipped and Connect lit up instead.
+    const line = Math.max(120, window.innerHeight * 0.5);
     let current = null;
     sections.forEach((s) => {
         if (s.getBoundingClientRect().top <= line) current = s.id;
