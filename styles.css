@@ -53,11 +53,16 @@ a {
 
 ul { list-style: none; }
 
-/* Visible keyboard focus on the dark and light themes */
+/* Visible keyboard focus on the dark and light themes.
+   No border-radius here: it would reshape round buttons. Outlines follow each element's own corners. */
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+}
+
+/* Remove the grey/blue rectangle mobile browsers flash on tap; buttons have their own :active feedback */
+a, button {
+    -webkit-tap-highlight-color: transparent;
 }
 
 .container {
@@ -590,12 +595,28 @@ ul { list-style: none; }
 
 /* Blue ring drawn on the circle itself (border + box-shadow), not a scaled
    button or square outline, so the wrapper's overflow: hidden can't clip it */
-.carousel-btn:hover,
 .carousel-btn:focus-visible {
     border-color: var(--accent);
     color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-glow);
     outline: none;
+}
+
+/* Hover ring only with a real mouse; on touch screens :hover sticks after a tap */
+@media (hover: hover) {
+    .carousel-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+}
+
+/* Press feedback for touch and mouse: brief round ring while held */
+.carousel-btn:active {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    transform: translateY(-50%) scale(0.94);
 }
 
 /* Inset from the wrapper edge so the 3px ring has room */
