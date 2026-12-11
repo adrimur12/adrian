@@ -1,10 +1,19 @@
 <!DOCTYPE html>
+<!--
+    index.html: Adrian's portfolio, a single page with one section per nav link.
+    Styles are in styles.css and behaviour is in script.js.
+    Page order: navbar, hero, About, Skills, Projects, How I Work, Connect, footer, cookie banner.
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Makes phones use the real screen width instead of zooming out a desktop layout -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adrian | Tech Portfolio</title>
+    <!-- Text search engines show under the page title -->
     <meta name="description" content="Adrian's tech portfolio — automation tools, web applications, and data dashboards.">
+
+    <!-- Open Graph: the title, text and image shown when the link is shared on LinkedIn, Slack, etc. -->
     <meta property="og:title" content="Adrian | Tech Portfolio">
     <meta property="og:description" content="I build tools that solve real problems. From manual processes to automated web apps and dashboards.">
     <meta property="og:type" content="website">
@@ -12,36 +21,49 @@
     <meta property="og:image" content="https://adrimur12.github.io/adrian/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <!-- Same preview on X/Twitter, with the large image -->
     <meta name="twitter:card" content="summary_large_image">
+    <!-- The official address of this page, so search engines don't count copies separately -->
     <link rel="canonical" href="https://adrimur12.github.io/adrian/">
     <!-- Favicon matches the navbar logo mark: "A." in a cyan-outlined rounded square -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0f1c'/><rect x='2.5' y='2.5' width='59' height='59' rx='11.5' fill='none' stroke='%2306b6d4' stroke-width='3'/><text x='28' y='45' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='800' fill='%23f1f5f9' text-anchor='middle'>A</text><circle cx='46' cy='42' r='4' fill='%2306b6d4'/></svg>">
 
-    <!-- Apply the saved theme before first paint to avoid a dark flash -->
+    <!-- Apply the saved theme before first paint to avoid a dark flash.
+         It runs here in <head> because script.js only loads at the end of the page. -->
     <script>
         if (localStorage.getItem('theme') === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
         }
     </script>
 
+    <!-- Inter font from Google Fonts. preconnect opens the connections early so the font
+         arrives sooner; display=swap shows text in a fallback font until Inter has loaded. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome icons (the <i class="fas ..."> and "fab ..." tags).
+         integrity is a hash of the expected file: if the CDN copy is ever changed,
+         the browser refuses to use it. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- ?v=11 is a cache-buster: raise the number after editing styles.css so visitors get the new file -->
     <link rel="stylesheet" href="styles.css?v=11">
     <!-- Google Analytics is loaded by script.js only after cookie consent -->
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- Navigation: fixed at the top. On mobile the links become a dropdown opened by the hamburger. -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
+            <!-- Logo. aria-label gives screen readers one clear name; the visible parts are
+                 aria-hidden so they aren't read out twice. -->
             <a href="#hero" class="nav-logo" aria-label="Adrian, back to top">
                 <span class="logo-mark" aria-hidden="true">A<span class="accent">.</span></span>
                 <span class="logo-text" aria-hidden="true">Adrian</span>
             </a>
+            <!-- Light/dark switch; script.js swaps the moon/sun icon and the label -->
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                 <i class="fas fa-moon"></i>
             </button>
+            <!-- Each href="#id" scrolls to the section with that id; script.js underlines the current one -->
             <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -49,21 +71,26 @@
                 <li><a href="#journey">How I Work</a></li>
                 <li><a href="#connect">Connect</a></li>
             </ul>
+            <!-- Hamburger (mobile only). The three spans are its lines; CSS turns them into an X.
+                 aria-expanded tells screen readers if the menu is open, aria-controls which menu it opens. -->
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
+    <!-- Dims the page behind the open mobile menu; tapping it closes the menu -->
     <div class="nav-backdrop" id="nav-backdrop"></div>
 
-    <!-- Hero Section -->
+    <!-- Hero Section: the full-screen intro -->
     <section class="hero" id="hero">
+        <!-- Decorative glow behind the text -->
         <div class="hero-bg"></div>
         <div class="hero-content">
             <p class="hero-greeting">Hello, I'm</p>
             <h1 class="hero-title">Adrian</h1>
             <p class="hero-subtitle">I Build Tools That Solve Real Problems</p>
             <p class="hero-tagline">From manual processes to automated web apps and dashboards</p>
+            <!-- Typing effect: script.js writes the roles into #typed-role one letter at a time -->
             <div class="hero-roles">
                 <span id="typed-role"></span><span class="cursor">|</span>
             </div>
@@ -72,6 +99,7 @@
                 <a href="#connect" class="btn btn-outline">Connect With Me</a>
             </div>
         </div>
+        <!-- Bouncing arrow at the bottom of the hero -->
         <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
             <i class="fas fa-chevron-down"></i>
         </a>
@@ -87,6 +115,7 @@
                     My journey started with simple VBA macros and evolved into building full-stack web applications 
                     and interactive analytics dashboards.
                 </p>
+                <!-- Three highlight cards; the <i> tags are Font Awesome icons -->
                 <div class="about-highlights">
                     <div class="highlight-card">
                         <i class="fas fa-rocket"></i>
@@ -108,7 +137,8 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills Section: one block per category, each skill a badge.
+         Icons: "fab" = brand icons (Python, AWS...), "fas" = solid icons. -->
     <section class="section section-alt" id="skills">
         <div class="container">
             <h2 class="section-title">Tech Stack</h2>
@@ -162,7 +192,9 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section: a carousel driven by script.js.
+         To add a project, copy one .project-card block inside #carousel-track;
+         a dot is created for it automatically. -->
     <section class="section" id="projects">
         <div class="container">
             <h2 class="section-title">Projects</h2>
@@ -170,8 +202,10 @@
                 <button class="carousel-btn carousel-btn-left" id="carousel-left" aria-label="Previous project">
                     <i class="fas fa-chevron-left"></i>
                 </button>
+                <!-- The track holds all cards in a row; script.js slides it left and right -->
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="carousel-track">
+                    <!-- Card layout: icon, title, description, highlights list, technology tags -->
                     <div class="project-card">
                         <div class="project-icon"><i class="fas fa-hard-hat"></i></div>
                         <h3>PPE Tracking Web Application</h3>
@@ -274,19 +308,22 @@
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
+            <!-- Dots (filled in by script.js, one per card) and the pause/play button -->
             <div class="carousel-controls">
                 <div class="carousel-dots" id="carousel-dots"></div>
                 <button class="carousel-pause" id="carousel-pause" aria-label="Pause slideshow" aria-pressed="false">
                     <i class="fas fa-pause"></i>
                 </button>
             </div>
+            <!-- Bar that fills up until the next card slides in -->
             <div class="carousel-progress">
                 <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
             </div>
         </div>
     </section>
 
-    <!-- How I Work -->
+    <!-- How I Work: three steps with arrows between them (arrows point down on mobile).
+         The id is "journey", so the nav link is href="#journey". -->
     <section class="section section-alt" id="journey">
         <div class="container">
             <h2 class="section-title">How I Work</h2>
@@ -317,6 +354,8 @@
         <div class="container">
             <h2 class="section-title">Let's Connect</h2>
             <p class="connect-text">Interested in collaborating or just want to say hello?</p>
+            <!-- External links open in a new tab. rel="noopener noreferrer" stops the new page
+                 from controlling this one and from seeing which page sent the visitor. -->
             <div class="connect-links">
                 <a href="https://www.linkedin.com/in/adrian-muresan92/" class="connect-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <i class="fab fa-linkedin"></i>
@@ -330,13 +369,14 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer. "Cookie settings" reopens the cookie banner so visitors can change their choice. -->
     <footer class="footer">
         <p>&copy; 2026 Adrian. Built with purpose.</p>
         <button class="footer-link" id="cookie-settings" type="button">Cookie settings</button>
     </footer>
 
-    <!-- Cookie consent banner (shown by script.js) -->
+    <!-- Cookie consent banner (shown by script.js).
+         Starts hidden; script.js shows it on a first visit and loads Google Analytics only after Accept. -->
     <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
         <p>I use Google Analytics cookies to see how visitors find and use this site. Is that OK?</p>
         <div class="cookie-actions">
@@ -345,6 +385,8 @@
         </div>
     </div>
 
+    <!-- Loaded last, so every element above exists when the script runs.
+         ?v=7 is a cache-buster: raise it after editing script.js. -->
     <script src="script.js?v=7"></script>
 </body>
 </html>

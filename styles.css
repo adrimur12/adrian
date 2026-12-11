@@ -1,32 +1,57 @@
+/*
+ * styles.css: all styles for the portfolio page.
+ *
+ * Order of this file:
+ *   1. Base & variables     colours, resets, shared helpers
+ *   2. Navigation           fixed navbar, logo, links, theme toggle, hamburger
+ *   3. Hero                 full-screen intro with the typing effect
+ *   4. Sections             shared section spacing and titles
+ *   5. About, Skills        cards and badges
+ *   6. Projects carousel    sliding cards, arrows, dots, progress bar
+ *   7. How I Work, Connect  process steps and contact links
+ *   8. Footer, cookie banner
+ *   9. Responsive           overrides at 1024px, 768px and 480px wide
+ *  10. Reduced motion       turns animations off for visitors who ask for it
+ *
+ * Colours come from CSS variables (--name) defined in :root. The light theme only
+ * redefines those variables, so most rules work for both themes without changes.
+ */
+
 /* === Base & Variables === */
+
+/* :root is the <html> element. Variables set here are available everywhere via var(--name).
+   These are the dark theme colours, which are the default. */
 :root {
-    --bg-primary: #0a0f1c;
-    --bg-secondary: #111827;
-    --bg-card: #1a2235;
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --accent: #06b6d4;
-    --accent-glow: rgba(6, 182, 212, 0.3);
-    --accent-soft: rgba(6, 182, 212, 0.1);
-    --accent-tint: rgba(6, 182, 212, 0.08);
+    --bg-primary: #0a0f1c;      /* page background */
+    --bg-secondary: #111827;    /* alternate section background */
+    --bg-card: #1a2235;         /* cards, buttons, dropdown */
+    --text-primary: #f1f5f9;    /* headings and main text */
+    --text-secondary: #94a3b8;  /* body text, labels */
+    --accent: #06b6d4;          /* cyan brand colour */
+    --accent-glow: rgba(6, 182, 212, 0.3);   /* rings and glows */
+    --accent-soft: rgba(6, 182, 212, 0.1);   /* tag and icon backgrounds, soft shadows */
+    --accent-tint: rgba(6, 182, 212, 0.08);  /* faint highlight (active mobile link) */
     --border: #1e293b;
-    --radius: 12px;
-    --transition: 0.3s ease;
+    --radius: 12px;             /* corner rounding for cards */
+    --transition: 0.3s ease;    /* default animation speed */
 }
 
+/* Light theme: script.js adds data-theme="light" to <html>, which swaps these values in */
 [data-theme="light"] {
     --bg-primary: #f8fafc;
     --bg-secondary: #f1f5f9;
     --bg-card: #ffffff;
     --text-primary: #0f172a;
     --text-secondary: #475569;
-    --accent: #0891b2;
+    --accent: #0891b2;          /* slightly darker cyan, easier to read on white */
     --accent-glow: rgba(8, 145, 178, 0.2);
     --accent-soft: rgba(8, 145, 178, 0.1);
     --accent-tint: rgba(8, 145, 178, 0.08);
     --border: #e2e8f0;
 }
 
+/* Reset: remove default browser spacing. border-box makes width/height include padding
+   and border, so a 300px card stays 300px wide whatever its padding. */
 *, *::before, *::after {
     margin: 0;
     padding: 0;
@@ -34,7 +59,7 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth;   /* animate jumps to #section links */
     scroll-padding-top: 96px; /* clears the taller navbar */
 }
 
@@ -43,9 +68,10 @@ body {
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: hidden;   /* stops anything slightly too wide causing sideways scrolling */
 }
 
+/* Links look like the surrounding text unless styled otherwise */
 a {
     text-decoration: none;
     color: inherit;
@@ -65,6 +91,7 @@ a, button {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Centres section content and limits it to 1100px on wide screens */
 .container {
     max-width: 1100px;
     margin: 0 auto;
@@ -72,6 +99,9 @@ a, button {
 }
 
 /* === Navigation === */
+
+/* position: fixed keeps the navbar at the top while the page scrolls.
+   z-index: 1000 keeps it above the page content. */
 .navbar {
     position: fixed;
     top: 0;
@@ -97,6 +127,8 @@ a, button {
         padding 0.35s ease;
 }
 
+/* Added by script.js once the page scrolls past 50px.
+   backdrop-filter blurs whatever is behind the navbar (the "frosted glass" look). */
 .navbar.scrolled {
     background-color: rgba(10, 15, 28, 0.85);
     border-bottom-color: var(--border);
@@ -116,6 +148,8 @@ a, button {
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
+/* Flexbox row: logo, links, theme toggle, hamburger.
+   The "order" values on the toggle and hamburger put them after the links. */
 .nav-container {
     max-width: 1100px;
     margin: 0 auto;
@@ -124,7 +158,8 @@ a, button {
     align-items: center;
 }
 
-/* Logo: "A." monogram badge + "Adrian" wordmark */
+/* Logo: "A." monogram badge + "Adrian" wordmark.
+   margin-right: auto pushes everything after the logo to the right. */
 .nav-logo {
     display: inline-flex;
     align-items: center;
@@ -133,6 +168,7 @@ a, button {
     margin-right: auto;
 }
 
+/* The "A." badge: cyan outline with a faint diagonal cyan fill */
 .logo-mark {
     width: 42px;
     height: 42px;
@@ -155,6 +191,7 @@ a, button {
     letter-spacing: -0.3px;
 }
 
+/* Hovering the logo lifts the badge slightly and adds a soft ring */
 .nav-logo:hover .logo-mark {
     box-shadow: 0 0 0 3px var(--accent-glow);
     transform: translateY(-1px);
@@ -162,6 +199,7 @@ a, button {
 
 .nav-logo .accent { color: var(--accent); }
 
+/* Light/dark switch (sun or moon icon, set by script.js) */
 .theme-toggle {
     background: none;
     border: 1.5px solid var(--border);
@@ -183,6 +221,8 @@ a, button {
     color: var(--accent);
 }
 
+/* Hamburger button: three stacked lines (the <span>s). Hidden on desktop,
+   shown by the 768px media query below. */
 .nav-toggle {
     display: none;
     background: none;
@@ -202,6 +242,7 @@ a, button {
     transition: var(--transition);
 }
 
+/* Desktop nav links in a row */
 .nav-links {
     display: flex;
     gap: 36px;
@@ -209,6 +250,7 @@ a, button {
     margin-right: 24px;
 }
 
+/* position: relative lets the ::after underline below be positioned against the link */
 .nav-links a {
     font-size: 1.02rem;
     font-weight: 500;
@@ -217,6 +259,7 @@ a, button {
     position: relative;
 }
 
+/* .active is added by script.js to the link for the section on screen */
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--accent);
@@ -225,6 +268,8 @@ a, button {
 /* Desktop only: accent underline that grows under the hovered/active link.
    Scoped to desktop because the mobile dropdown uses ::after for its chevron. */
 @media (min-width: 769px) {
+    /* ::after creates an extra box after the link text, used here as the underline.
+       scaleX(0) squashes it to nothing; transform-origin: left makes it grow from the left. */
     .nav-links a::after {
         content: '';
         position: absolute;
@@ -245,6 +290,7 @@ a, button {
     }
 }
 
+/* Dimmed layer behind the mobile menu; not used on desktop */
 .nav-backdrop {
     display: none;
 }
@@ -256,6 +302,10 @@ a, button {
 }
 
 /* === Hero === */
+
+/* Fills the first screen and centres its content.
+   The second min-height overrides the first in browsers that support svh;
+   older browsers ignore it and keep 100vh. */
 .hero {
     min-height: 100vh;
     min-height: 100svh; /* excludes the mobile address bar */
@@ -267,6 +317,7 @@ a, button {
     padding: 120px 24px 80px;
 }
 
+/* Soft coloured glows behind the hero text. inset: 0 stretches it over the whole hero. */
 .hero-bg {
     position: absolute;
     inset: 0;
@@ -279,6 +330,7 @@ a, button {
                 radial-gradient(ellipse at 80% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
 }
 
+/* z-index: 1 keeps the text above the .hero-bg glows */
 .hero-content {
     position: relative;
     z-index: 1;
@@ -292,6 +344,10 @@ a, button {
     margin-bottom: 8px;
 }
 
+/* "Adrian" in gradient text.
+   clamp(min, preferred, max): 8vw scales with the window but never below 3rem or above 5rem.
+   background-clip: text paints the gradient only inside the letters, and the transparent
+   fill colour lets it show through. */
 .hero-title {
     font-size: clamp(3rem, 8vw, 5rem);
     font-weight: 800;
@@ -322,6 +378,8 @@ a, button {
     margin-bottom: 24px;
 }
 
+/* The typed role text. min-height stops the buttons below jumping up and down
+   while the text is typed and deleted. */
 .hero-roles {
     min-height: 32px;
     margin-bottom: 40px;
@@ -330,16 +388,19 @@ a, button {
     font-weight: 500;
 }
 
+/* Blinking "|" after the typed text */
 .cursor {
     animation: blink 1s infinite;
     margin-left: 2px;
 }
 
+/* @keyframes defines an animation: visible for the first half, hidden for the second */
 @keyframes blink {
     0%, 50% { opacity: 1; }
     51%, 100% { opacity: 0; }
 }
 
+/* The two hero buttons side by side; flex-wrap lets them stack if there's no room */
 .hero-cta {
     display: flex;
     gap: 16px;
@@ -347,6 +408,7 @@ a, button {
     flex-wrap: wrap;
 }
 
+/* Shared button base, used with .btn-primary or .btn-outline */
 .btn {
     padding: 12px 28px;
     border-radius: 8px;
@@ -357,6 +419,7 @@ a, button {
     border: none;
 }
 
+/* Filled cyan button */
 .btn-primary {
     background: var(--accent);
     color: var(--bg-primary);
@@ -367,6 +430,7 @@ a, button {
     transform: translateY(-2px);
 }
 
+/* Outlined cyan button */
 .btn-outline {
     border: 1.5px solid var(--accent);
     color: var(--accent);
@@ -378,6 +442,8 @@ a, button {
     transform: translateY(-2px);
 }
 
+/* Bouncing down arrow at the bottom of the hero.
+   left: 50% + translateX(-50%) centres it horizontally. */
 .scroll-indicator {
     position: absolute;
     bottom: 32px;
@@ -388,16 +454,20 @@ a, button {
     opacity: 0.5;
 }
 
+/* The bounce keeps translateX(-50%) in every step, otherwise the arrow would lose its centring */
 @keyframes bounce {
     0%, 100% { transform: translateX(-50%) translateY(0); }
     50% { transform: translateX(-50%) translateY(8px); }
 }
 
 /* === Sections === */
+
+/* Vertical spacing shared by every section after the hero */
 .section {
     padding: 100px 0;
 }
 
+/* Every other section gets a slightly different background, to separate them */
 .section-alt {
     background: var(--bg-secondary);
 }
@@ -410,6 +480,7 @@ a, button {
     position: relative;
 }
 
+/* Short cyan bar under each section title */
 .section-title::after {
     content: '';
     display: block;
@@ -430,6 +501,8 @@ a, button {
     line-height: 1.8;
 }
 
+/* Responsive grid without media queries: auto-fit creates as many columns as fit,
+   each at least 280px wide, sharing the leftover space equally (1fr). */
 .about-highlights {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -445,6 +518,7 @@ a, button {
     transition: var(--transition);
 }
 
+/* Cards lift and get a cyan border on hover */
 .highlight-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
@@ -468,12 +542,15 @@ a, button {
 }
 
 /* === Skills === */
+
+/* Same auto-fit grid idea as the About cards */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 32px;
 }
 
+/* Category labels: small, uppercase, widely spaced */
 .skill-category h3 {
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -488,6 +565,7 @@ a, button {
     gap: 8px;
 }
 
+/* One skill pill: icon + name */
 .badge {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -509,6 +587,9 @@ a, button {
 .badge i { font-size: 0.9rem; }
 
 /* === Projects Carousel === */
+
+/* Outer frame. overflow: hidden cuts off cards that slide outside it.
+   The side padding leaves room for the arrow buttons. */
 .carousel-wrapper {
     position: relative;
     max-width: 1100px;
@@ -517,11 +598,14 @@ a, button {
     padding: 20px 80px;
 }
 
+/* On desktop the neighbouring cards peek out at the sides (overflow: visible) */
 .carousel-track-container {
     overflow: visible;
     margin: 0;
 }
 
+/* The row of cards. script.js slides it with transform: translateX(...);
+   the cubic-bezier curve makes the slide ease in and out smoothly. */
 .carousel-track {
     display: flex;
     gap: 24px;
@@ -529,6 +613,7 @@ a, button {
     padding: 20px 0;
 }
 
+/* Cards are faded, smaller and slightly blurred unless they're the active one */
 .project-card {
     width: 300px;
     min-width: 300px;
@@ -547,6 +632,10 @@ a, button {
     filter: blur(1px);
 }
 
+/* Gradient border on the active card.
+   ::before is a layer covering the card, filled with a gradient. The two masks cut out
+   everything except a 1.5px ring at the edge (the padding), leaving a gradient outline.
+   mask-composite: exclude (and xor for WebKit) means "show where the masks don't overlap". */
 .project-card::before {
     content: '';
     position: absolute;
@@ -562,6 +651,7 @@ a, button {
     transition: opacity 0.5s ease;
 }
 
+/* The centred card (script.js adds .active): full size, sharp, with a glow */
 .project-card.active {
     opacity: 1;
     transform: scale(1);
@@ -573,6 +663,7 @@ a, button {
     opacity: 1;
 }
 
+/* Round left/right arrow buttons, vertically centred with top: 50% + translateY(-50%) */
 .carousel-btn {
     position: absolute;
     top: 50%;
@@ -623,6 +714,7 @@ a, button {
 .carousel-btn-left { left: 6px; }
 .carousel-btn-right { right: 6px; }
 
+/* Row under the cards: dots + pause button */
 .carousel-controls {
     display: flex;
     align-items: center;
@@ -631,12 +723,14 @@ a, button {
     margin-top: 8px;
 }
 
+/* The dot buttons are created by script.js, one per card */
 .carousel-dots {
     display: flex;
     justify-content: center;
     gap: 10px;
 }
 
+/* Small round pause/play button */
 .carousel-pause {
     width: 28px;
     height: 28px;
@@ -668,12 +762,14 @@ a, button {
     padding: 0;
 }
 
+/* Dot for the card on screen: cyan, slightly bigger, glowing */
 .carousel-dot.active {
     background: var(--accent);
     transform: scale(1.3);
     box-shadow: 0 0 8px var(--accent-glow);
 }
 
+/* Thin bar showing time until the next card */
 .carousel-progress {
     width: 120px;
     height: 3px;
@@ -683,6 +779,7 @@ a, button {
     overflow: hidden;
 }
 
+/* script.js sets the width from 0% to 100% over each card's 5 seconds */
 .carousel-progress-bar {
     height: 100%;
     width: 0%;
@@ -691,6 +788,9 @@ a, button {
     transition: width 0.1s linear;
 }
 
+/* --- Inside a project card --- */
+
+/* Rounded square behind the card's icon */
 .project-icon {
     width: 48px;
     height: 48px;
@@ -712,6 +812,7 @@ a, button {
     margin-bottom: 10px;
 }
 
+/* "> p" only matches the description paragraph directly inside the card */
 .project-card > p {
     color: var(--text-secondary);
     font-size: 0.88rem;
@@ -724,6 +825,7 @@ a, button {
     padding-left: 0;
 }
 
+/* padding-left makes room for the ▸ bullet, which is placed in that space */
 .project-highlights li {
     color: var(--text-secondary);
     font-size: 0.88rem;
@@ -732,6 +834,7 @@ a, button {
     position: relative;
 }
 
+/* Custom bullet drawn with ::before instead of the default dot */
 .project-highlights li::before {
     content: '▸';
     position: absolute;
@@ -745,6 +848,7 @@ a, button {
     gap: 8px;
 }
 
+/* Technology tags (Flask, Python, ...) */
 .project-tags span {
     background: var(--accent-soft);
     color: var(--accent);
@@ -754,6 +858,8 @@ a, button {
     font-weight: 500;
 }
 
+/* Link style for project buttons (e.g. "View on GitHub"). No cards use it right now,
+   but it's kept for when the repos go public. */
 .project-link {
     display: inline-flex;
     align-items: center;
@@ -775,6 +881,8 @@ a, button {
 }
 
 /* === How I Work === */
+
+/* Three step cards with arrows between them; wraps on narrow screens */
 .process-grid {
     display: flex;
     align-items: center;
@@ -783,6 +891,7 @@ a, button {
     flex-wrap: wrap;
 }
 
+/* flex: 1 lets the steps share the row equally, between 240px and 300px each */
 .process-step {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -801,6 +910,7 @@ a, button {
     box-shadow: 0 8px 32px var(--accent-soft);
 }
 
+/* Numbered circle (1, 2, 3) at the top of each step */
 .process-number {
     width: 40px;
     height: 40px;
@@ -827,6 +937,7 @@ a, button {
     line-height: 1.6;
 }
 
+/* Arrow between steps (rotated to point down on mobile, see 768px block) */
 .process-arrow {
     color: var(--accent);
     font-size: 1.2rem;
@@ -848,6 +959,7 @@ a, button {
     flex-wrap: wrap;
 }
 
+/* LinkedIn / GitHub cards: icon above the label */
 .connect-link {
     display: flex;
     flex-direction: column;
@@ -885,6 +997,8 @@ a, button {
     font-size: 0.85rem;
 }
 
+/* "Cookie settings" is a <button> styled to look like a text link.
+   font: inherit makes it use the page font instead of the browser's button font. */
 .footer-link {
     margin-top: 8px;
     background: none;
@@ -904,6 +1018,9 @@ a, button {
 }
 
 /* === Cookie banner === */
+
+/* Floating card at the bottom centre of the screen.
+   z-index 1001 puts it above the navbar (1000). */
 .cookie-banner {
     position: fixed;
     left: 50%;
@@ -922,6 +1039,8 @@ a, button {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
+/* The hidden attribute normally hides an element, but display: flex above would
+   override it. This rule makes sure hidden really hides the banner. */
 .cookie-banner[hidden] {
     display: none;
 }
@@ -933,6 +1052,7 @@ a, button {
     line-height: 1.5;
 }
 
+/* flex-shrink: 0 stops the buttons being squashed by long text */
 .cookie-actions {
     display: flex;
     gap: 10px;
@@ -944,7 +1064,9 @@ a, button {
     font-size: 0.85rem;
 }
 
-/* === Responsive === */
+/* === Responsive ===
+   max-width media queries apply at that width and below. Later blocks override earlier
+   ones, so a phone gets the 1024px, then 768px, then 480px rules on top of the base styles. */
 
 /* Large tablets / small laptops (1024px) */
 @media (max-width: 1024px) {
@@ -978,6 +1100,7 @@ a, button {
 
 /* Tablets (768px) */
 @media (max-width: 768px) {
+    /* Show the hamburger button */
     .nav-toggle {
         display: flex;
     }
@@ -1008,7 +1131,8 @@ a, button {
         margin: 0;
     }
 
-    /* Dropdown card under the navbar (the fixed navbar is its containing block) */
+    /* Dropdown card under the navbar (the fixed navbar is its containing block).
+       Hidden with opacity + visibility (not display: none) so it can fade and slide in. */
     .nav-links {
         position: absolute;
         top: calc(100% + 8px);
@@ -1030,16 +1154,19 @@ a, button {
         transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
     }
 
+    /* .open is added by script.js when the hamburger is tapped */
     .nav-links.open {
         opacity: 1;
         visibility: visible;
         transform: translateY(0) scale(1);
     }
 
+    /* "li + li" = every item that follows another item: a divider line between rows */
     .nav-links li + li {
         border-top: 1px solid var(--border);
     }
 
+    /* Each menu row: link text on the left, chevron (::after) on the right */
     .nav-links a {
         display: flex;
         align-items: center;
@@ -1051,6 +1178,8 @@ a, button {
         color: var(--text-primary);
     }
 
+    /* Chevron icon from Font Awesome: \f054 is its "chevron-right" character,
+       and weight 900 selects the solid icon set */
     .nav-links a::after {
         content: '\f054';
         font-family: 'Font Awesome 6 Free';
@@ -1087,7 +1216,8 @@ a, button {
         visibility: visible;
     }
 
-    /* Hamburger morphs into an X */
+    /* Hamburger morphs into an X: the top and bottom lines move to the middle and
+       rotate in opposite directions, and the middle line fades out */
     .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .nav-toggle.open span:nth-child(2) { opacity: 0; }
     .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -1118,6 +1248,7 @@ a, button {
         margin-bottom: 32px;
     }
 
+    /* About cards stack in one column */
     .about-highlights {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -1127,6 +1258,7 @@ a, button {
         padding: 24px;
     }
 
+    /* Skills in two columns */
     .skills-grid {
         grid-template-columns: 1fr 1fr;
         gap: 24px;
@@ -1142,6 +1274,8 @@ a, button {
         overflow: hidden;
     }
 
+    /* Card width shrinks to fit between the arrows on narrow screens:
+       min() picks the smaller of 260px and (screen width - page padding - arrow gutters) */
     .project-card {
         width: min(260px, calc(100vw - 40px - 108px));
         min-width: 0;
@@ -1155,6 +1289,7 @@ a, button {
         font-size: 0.85rem;
     }
 
+    /* Process steps stack vertically, arrows point down */
     .process-grid {
         flex-direction: column;
         gap: 16px;
@@ -1169,6 +1304,7 @@ a, button {
         transform: rotate(90deg);
     }
 
+    /* Connect cards stack vertically */
     .connect-links {
         flex-direction: column;
         align-items: center;
@@ -1202,6 +1338,7 @@ a, button {
         font-size: 0.9rem;
     }
 
+    /* Hero buttons stack, each up to 240px wide */
     .hero-cta {
         flex-direction: column;
         align-items: center;
@@ -1222,6 +1359,7 @@ a, button {
         margin-bottom: 32px;
     }
 
+    /* Smaller text inside project cards so they fit narrow screens */
     .project-card h3 {
         font-size: 0.9rem;
     }
@@ -1286,6 +1424,7 @@ a, button {
         height: 8px;
     }
 
+    /* Skills in a single column */
     .skills-grid {
         grid-template-columns: 1fr;
     }
@@ -1295,6 +1434,7 @@ a, button {
         font-size: 0.8rem;
     }
 
+    /* Cookie banner: text on top, buttons below sharing the width */
     .cookie-banner {
         flex-direction: column;
         align-items: stretch;
@@ -1309,7 +1449,10 @@ a, button {
     }
 }
 
-/* === Reduced motion === */
+/* === Reduced motion ===
+   For visitors who turned on "reduce motion" in their OS. Animations and transitions
+   finish almost instantly instead of moving. !important makes these win over every
+   other rule in the file. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -1321,6 +1464,7 @@ a, button {
         transition-duration: 0.01ms !important;
     }
 
+    /* script.js shows all roles at once in this mode, so the blinking cursor isn't needed */
     .cursor {
         display: none;
     }
